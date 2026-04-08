@@ -14,6 +14,5 @@ class WritelnDecorator:
         return getattr(self.stream,attr)
 
     def writeln(self, arg=None):
-        if arg: self.write(arg)
-        self.write('\n') # text-mode streams translate to \r\n if needed
+        pass
 

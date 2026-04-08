@@ -48,12 +48,10 @@ class OldStyleClass:
 ClassType = type(OldStyleClass)
 
 def _is_magic(name):
-    return '__{0!s}__'.format(name[2:-2]) == name
+    pass
 
 def _copy(value):
-    if type(value) in (dict, list, tuple, set):
-        return type(value)(value)
-    return value
+    pass
 
 
 class Mock(object):
@@ -75,24 +73,14 @@ class Mock(object):
 
 
     def reset_mock(self):
-        self.called = False
-        self.call_args = None
-        self.call_count = 0
-        self.call_args_list = []
-        self.method_calls = []
-        for child in self._children.values():
-            child.reset_mock()
-        if isinstance(self._return_value, Mock):
-            self._return_value.reset_mock()
+        pass
 
 
     def __get_return_value(self):
-        if self._return_value is DEFAULT:
-            self._return_value = Mock()
-        return self._return_value
+        pass
 
     def __set_return_value(self, value):
-        self._return_value = value
+        pass
 
     return_value = property(__get_return_value, __set_return_value)
 
@@ -147,26 +135,15 @@ class Mock(object):
 
 
     def assert_called_with(self, *args, **kwargs):
-        assert self.call_args == (args, kwargs), 'Expected: {0!s}\nCalled with: {1!s}'.format((args, kwargs), self.call_args)
+        pass
 
 
 def _dot_lookup(thing, comp, import_path):
-    try:
-        return getattr(thing, comp)
-    except AttributeError:
-        __import__(import_path)
-        return getattr(thing, comp)
+    pass
 
 
 def _importer(target):
-    components = target.split('.')
-    import_path = components.pop(0)
-    thing = __import__(import_path)
-
-    for comp in components:
-        import_path += ".{0!s}".format(comp)
-        thing = _dot_lookup(thing, comp, import_path)
-    return thing
+    pass
 
 
 class _patch(object):
@@ -186,17 +163,7 @@ class _patch(object):
 
         def patched(*args, **keywargs):
             # don't use a with here (backwards compatability with 2.5)
-            extra_args = []
-            for patching in patched.patchings:
-                arg = patching.__enter__()
-                if patching.new is DEFAULT:
-                    extra_args.append(arg)
-            args += tuple(extra_args)
-            try:
-                return func(*args, **keywargs)
-            finally:
-                for patching in getattr(patched, 'patchings', []):
-                    patching.__exit__()
+            pass
 
         patched.patchings = [self]
         patched.__name__ = func.__name__
@@ -206,20 +173,7 @@ class _patch(object):
 
 
     def get_original(self):
-        target = self.target
-        name = self.attribute
-        create = self.create
-
-        original = DEFAULT
-        if _has_local_attr(target, name):
-            try:
-                original = target.__dict__[name]
-            except AttributeError:
-                # for instances of classes with slots, they have no __dict__
-                original = getattr(target, name)
-        elif not create and not hasattr(target, name):
-            raise AttributeError("{0!s} does not have the attribute {1!r}".format(target, name))
-        return original
+        pass
 
 
     def __enter__(self):
@@ -250,22 +204,13 @@ class _patch(object):
 
 
 def patch_object(target, attribute, new=DEFAULT, spec=None, create=False):
-    return _patch(target, attribute, new, spec, create)
+    pass
 
 
 def patch(target, new=DEFAULT, spec=None, create=False):
-    try:
-        target, attribute = target.rsplit('.', 1)
-    except (TypeError, ValueError):
-        raise TypeError("Need a valid target to patch. You supplied: {0!r}".format(target,))
-    target = _importer(target)
-    return _patch(target, attribute, new, spec, create)
+    pass
 
 
 
 def _has_local_attr(obj, name):
-    try:
-        return name in vars(obj)
-    except TypeError:
-        # objects without a __dict__
-        return hasattr(obj, name)
+    pass

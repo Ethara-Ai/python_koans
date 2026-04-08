@@ -7,7 +7,7 @@ See: http://en.wikipedia.org/wiki/ANSI_escape_code
 CSI = '\033['
 
 def code_to_chars(code):
-    return CSI + str(code) + 'm'
+    pass
 
 class AnsiCodes(object):
     def __init__(self, codes):

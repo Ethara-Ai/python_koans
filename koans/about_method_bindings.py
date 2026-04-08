@@ -4,54 +4,42 @@
 from runner.koan import *
 
 def function():
-    return "pineapple"
+    pass
 
 def function2():
-    return "tractor"
+    pass
 
 class Class:
     def method(self):
-        return "parrot"
+        pass
 
 class AboutMethodBindings(Koan):
     def test_methods_are_bound_to_an_object(self):
-        obj = Class()
-        self.assertEqual(__, obj.method.__self__ == obj)
+        pass
 
     def test_methods_are_also_bound_to_a_function(self):
-        obj = Class()
-        self.assertEqual(__, obj.method())
-        self.assertEqual(__, obj.method.__func__(obj))
+        pass
 
     def test_functions_have_attributes(self):
-        obj = Class()
-        self.assertEqual(__, len(dir(function)))
-        self.assertEqual(__, dir(function) == dir(obj.method.__func__))
+        pass
 
     def test_methods_have_different_attributes(self):
-        obj = Class()
-        self.assertEqual(__, len(dir(obj.method)))
+        pass
 
     def test_setting_attributes_on_an_unbound_function(self):
-        function.cherries = 3
-        self.assertEqual(__, function.cherries)
+        pass
 
     def test_setting_attributes_on_a_bound_method_directly(self):
-        obj = Class()
-        with self.assertRaises(___): obj.method.cherries = 3
+        pass
 
     def test_setting_attributes_on_methods_by_accessing_the_inner_function(self):
-        obj = Class()
-        obj.method.__func__.cherries = 3
-        self.assertEqual(__, obj.method.cherries)
+        pass
 
     def test_functions_can_have_inner_functions(self):
-        function2.get_fruit = function
-        self.assertEqual(__, function2.get_fruit())
+        pass
 
     def test_inner_functions_are_unbound(self):
-        function2.get_fruit = function
-        with self.assertRaises(___): cls = function2.get_fruit.__self__
+        pass
 
     # ------------------------------------------------------------------
 
@@ -62,15 +50,7 @@ class AboutMethodBindings(Koan):
     binding = BoundClass()
 
     def test_get_descriptor_resolves_attribute_binding(self):
-        bound_obj, binding_owner, owner_type = self.binding
-        # Look at BoundClass.__get__():
-        #   bound_obj = self
-        #   binding_owner = obj
-        #   owner_type = cls
-
-        self.assertEqual(__, bound_obj.__class__.__name__)
-        self.assertEqual(__, binding_owner.__class__.__name__)
-        self.assertEqual(AboutMethodBindings, owner_type)
+        pass
 
     # ------------------------------------------------------------------
 
@@ -84,7 +64,5 @@ class AboutMethodBindings(Koan):
     color = SuperColor()
 
     def test_set_descriptor_changes_behavior_of_attribute_assignment(self):
-        self.assertEqual(None, self.color.choice)
-        self.color = 'purple'
-        self.assertEqual(__, self.color.choice)
+        pass
 

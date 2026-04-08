@@ -13,20 +13,20 @@ class AboutMultipleInheritance(Koan):
             self._name = None
 
         def set_name(self, new_name):
-            self._name = new_name
+            pass
 
         def here(self):
-            return "In Nameable class"
+            pass
 
     class Animal:
         def legs(self):
-            return 4
+            pass
 
         def can_climb_walls(self):
-            return False
+            pass
 
         def here(self):
-            return "In Animal class"
+            pass
 
     class Pig(Animal):
         def __init__(self):
@@ -35,16 +35,16 @@ class AboutMultipleInheritance(Koan):
 
         @property
         def name(self):
-            return self._name
+            pass
 
         def speak(self):
-            return "OINK"
+            pass
 
         def color(self):
-            return 'pink'
+            pass
 
         def here(self):
-            return "In Pig class"
+            pass
 
     class Spider(Animal):
         def __init__(self):
@@ -52,16 +52,16 @@ class AboutMultipleInheritance(Koan):
             self._name = "Boris"
 
         def can_climb_walls(self):
-            return True
+            pass
 
         def legs(self):
-            return 8
+            pass
 
         def color(self):
-            return 'black'
+            pass
 
         def here(self):
-            return "In Spider class"
+            pass
 
     class Spiderpig(Pig, Spider, Nameable):
         def __init__(self):
@@ -70,10 +70,10 @@ class AboutMultipleInheritance(Koan):
             self._name = "Jeff"
 
         def speak(self):
-            return "This looks like a job for Spiderpig!"
+            pass
 
         def here(self):
-            return "In Spiderpig class"
+            pass
 
     #
     # Hierarchy:
@@ -86,53 +86,28 @@ class AboutMultipleInheritance(Koan):
     # ------------------------------------------------------------------
 
     def test_normal_methods_are_available_in_the_object(self):
-        jeff = self.Spiderpig()
-        self.assertRegex(jeff.speak(), __)
+        pass
 
     def test_base_class_methods_are_also_available_in_the_object(self):
-        jeff = self.Spiderpig()
-        try:
-            jeff.set_name("Rover")
-        except:
-            self.fail("This should not happen")
-        self.assertEqual(__, jeff.can_climb_walls())
+        pass
 
     def test_base_class_methods_can_affect_instance_variables_in_the_object(self):
-        jeff = self.Spiderpig()
-        self.assertEqual(__, jeff.name)
-
-        jeff.set_name("Rover")
-        self.assertEqual(__, jeff.name)
+        pass
 
     def test_left_hand_side_inheritance_tends_to_be_higher_priority(self):
-        jeff = self.Spiderpig()
-        self.assertEqual(__, jeff.color())
+        pass
 
     def test_super_class_methods_are_higher_priority_than_super_super_classes(self):
-        jeff = self.Spiderpig()
-        self.assertEqual(__, jeff.legs())
+        pass
 
     def test_we_can_inspect_the_method_resolution_order(self):
         #
         # MRO = Method Resolution Order
         #
-        mro = type(self.Spiderpig()).mro()
-        self.assertEqual('Spiderpig', mro[0].__name__)
-        self.assertEqual('Pig', mro[1].__name__)
-        self.assertEqual(__, mro[2].__name__)
-        self.assertEqual(__, mro[3].__name__)
-        self.assertEqual(__, mro[4].__name__)
-        self.assertEqual(__, mro[5].__name__)
+        pass
 
     def test_confirm_the_mro_controls_the_calling_order(self):
-        jeff = self.Spiderpig()
-        self.assertRegex(jeff.here(), 'Spiderpig')
-
-        next = super(AboutMultipleInheritance.Spiderpig, jeff)
-        self.assertRegex(next.here(), 'Pig')
-
-        next = super(AboutMultipleInheritance.Pig, jeff)
-        self.assertRegex(next.here(), __)
+        pass
 
         # Hang on a minute?!? That last class name might be a super class of
         # the 'jeff' object, but its hardly a superclass of Pig, is it?

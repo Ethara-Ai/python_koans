@@ -9,14 +9,14 @@ __all__ = (
 class Goat:
     @property
     def name(self):
-        return "George"
+        pass
 
 class _Velociraptor:
     @property
     def name(self):
-        return "Cuddles"
+        pass
 
 class SecretDuck:
     @property
     def name(self):
-        return "None of your business"
+        pass

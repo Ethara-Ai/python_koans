@@ -4,14 +4,14 @@
 class Goose:
     @property
     def name(self):
-        return "Mr Stabby"
+        pass
 
 class Hamster:
     @property
     def name(self):
-        return "Phil"
+        pass
 
 class _SecretSquirrel:
     @property
     def name(self):
-        return "Mr Anonymous"
+        pass

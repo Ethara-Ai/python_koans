@@ -7,4 +7,4 @@ class Duck:
 
     @property
     def name(self):
-        return "Daffy"
+        pass
